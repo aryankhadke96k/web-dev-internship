@@ -1,0 +1,86 @@
+
+
+<script>
+const ctx=document.getElementById("chart");
+
+const chart=new Chart(ctx,{
+    type:"line",
+    data:{
+        labels:[],
+        datasets:[
+        {
+            label:"CPU",
+            data:[],
+            borderColor:"#6366f1",
+            backgroundColor:"rgba(99,102,241,.15)",
+            fill:true,
+            tension:.45,
+            pointRadius:0
+        },
+        {
+            label:"RAM",
+            data:[],
+            borderColor:"#10b981",
+            backgroundColor:"rgba(16,185,129,.15)",
+            fill:true,
+            tension:.45,
+            pointRadius:0
+        }]
+    },
+    options:{
+        responsive:true,
+        maintainAspectRatio:false,
+        animation:{
+            duration:1000
+        },
+        plugins:{
+            legend:{
+                labels:{color:"#fff"}
+            }
+        },
+        scales:{
+            y:{
+                min:0,
+                max:100,
+                ticks:{color:"#aaa"},
+                grid:{color:"#333"}
+            },
+            x:{
+                ticks:{color:"#aaa"},
+                grid:{color:"#333"}
+            }
+        }
+    }
+});
+
+function updateStats(){
+
+    let cpu=Math.floor(Math.random()*100);
+    let ram=Math.floor(Math.random()*100);
+    let bat=Math.floor(Math.random()*40)+60;
+
+    document.getElementById("cpu").textContent=cpu+"%";
+    document.getElementById("ram").textContent=ram+"%";
+    document.getElementById("bat").textContent=bat+"%";
+
+    let time=new Date().toLocaleTimeString();
+
+    if(chart.data.labels.length>20){
+        chart.data.labels.shift();
+        chart.data.datasets[0].data.shift();
+        chart.data.datasets[1].data.shift();
+    }
+
+    chart.data.labels.push(time);
+    chart.data.datasets[0].data.push(cpu);
+    chart.data.datasets[1].data.push(ram);
+
+    chart.update();
+}
+
+setInterval(updateStats,1500);
+updateStats();
+</script>
+
+</body>
+</html>

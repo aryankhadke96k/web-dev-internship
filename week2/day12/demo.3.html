@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>E-commerce Product Card Grid</title>
+  
+  <!-- Bootstrap 5 CSS CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  
+  <!-- Font Awesome for UI Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    /* Page Layout Constraint helper */
+    .max-w-xl {
+      max-width: 600px;
+    }
+
+    /* ==========================================================================
+       BEM COMPONENT: .product-card (Updated per Screenshot 2026-06-17 201418.png)
+       ========================================================================== */
+    
+    .product-card {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      overflow: hidden;
+      transition: transform .2s ease, box-shadow .2s ease;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+
+    /* Hover effect rules explicitly matched to the reference file */
+    .product-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 28px rgba(0,0,0,.1);
+    }
+
+    /* Active variant border matching the highlighted layout element */
+    .product-card--active {
+      border-color: #f59e0b;
+      box-shadow: 0 0 0 2px #f59e0b;
+    }
+
+    /* Image wrapper properties explicitly matched */
+    .product-card__image {
+      height: 140px;
+      background: linear-gradient(135deg, #1e3a8a, #6d28d9);
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+    }
+
+    .product-card__placeholder-icon {
+      font-size: 2.5rem;
+      opacity: 0.85;
+    }
+
+    /* Badge positioning and text-styling metrics matched */
+    .product-card__badge {
+      position: absolute;
+      top: 10px; 
+      left: 10px;
+      background: #dc2626;
+      color: #fff;
+      font-size: .6rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    /* Modifiers for secondary badges layout adjustments */
+    .product-card__badge--featured {
+      left: auto;
+      right: 10px;
+      background: #f59e0b;
+    }
+
+    /* Body padding adjusted to match reference snippet */
+    .product-card__body {
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    /* Meta details layout formatting */
+    .product-card__category {
+      font-size: .65rem; 
+      color: #94a3b8; 
+      text-transform: uppercase; 
+      font-weight: 700;
+    }
+
+    .product-card__title {
+      font-size: .88rem; 
+      font-weight: 700; 
+      margin: 4px 0 8px;
+      color: #1f2937;
+    }
+
+    /* Pricing Layout Structure */
+    .product-card__price-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .product-card__price {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #1f2937;
+    }
+
+    .product-card__price-old {
+      font-size: 0.8rem;
+      color: #9ca3af;
+      text-decoration: line-through;
+    }
+
+    /* Star Ratings block adjustments */
+    .product-card__rating {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 14px;
+      margin-top: auto; 
+    }
+
+    .product-card__stars {
+      color: #f59e0b;
+      font-size: 0.8rem;
+    }
+
+    .product-card__reviews-count {
+      font-size: 0.8rem;
+      color: #6b7280;
+    }
+
+    /* Action triggers button setups */
+    .product-card__btn {
+      background-color: transparent;
+      border: 2px solid #2563eb;
+      color: #2563eb;
+      font-weight: 600;
+      border-radius: 6px;
+      padding: 6px;
+      font-size: 0.85rem;
+      transition: all 0.2s ease;
+    }
+
+    .product-card__btn:hover {
+      background-color: #2563eb;
+      color: #ffffff;
+    }
+
+    .product-card__btn--filled {
+      background-color: #2563eb;
+      color: #ffffff;
+    }
+
+    .product-card__btn--filled:hover {
+      background-color: #1d4ed8;
+      border-color: #1d4ed8;
+    }
+  </style>
+</head>
+<body class="bg-light py-5">
+
+  <div class="container">
+    <!-- Header Section -->
+    <div class="mb-5">
+      <span class="text-primary fw-bold text-uppercase small" style="letter-spacing: 1px;">§ 4 · Practice Layout 1</span>
+      <h1 class="fw-bold mt-1">E-commerce Product Card Grid</h1>
+      <p class="text-muted max-w-xl">
+        This is one of the most commonly built layouts in real jobs. It combines Bootstrap's grid for responsive columns with a fully custom BEM-named <code class="bg-white px-2 py-1 rounded text-primary">.product-card</code> component. Study the live preview, then the code.
+      </p>
+    </div>
+
+    <!-- Grid Track Container -->
+    <div class="row g-4">
+      
+      <!-- Card 1: Wireless ANC Headphones -->
+      <div class="col-12 col-md-6 col-lg-4">
+        <div class="product-card">
+          <div class="product-card__image">
+            <span class="product-card__badge">-30%</span>
+            <i class="fa-solid fa-headphones product-card__placeholder-icon"></i>
+          </div>
+          <div class="product-card__body">
+            <span class="product-card__category">Audio</span>
+            <h3 class="product-card__title">Wireless ANC Headphones</h3>
+            <div class="product-card__price-box">
+              <span class="product-card__price">&#x20B9;4,199</span>
+              <span class="product-card__price-old">&#x20B9;5,999</span>
+            </div>
+            <div class="product-card__rating">
+              <span class="product-card__stars">★★★★★</span>
+              <span class="product-card__reviews-count">(212)</span>
+            </div>
+            <button class="product-card__btn product-card__btn--filled btn w-100">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 2: Smartwatch Pro Series -->
+      <div class="col-12 col-md-6 col-lg-4">
+        <div class="product-card product-card--active">
+          <div class="product-card__image">
+            <span class="product-card__badge product-card__badge--featured">
+              <i class="fa-solid fa-star me-1" style="font-size: 0.55rem;"></i> FEATURED
+            </span>
+            <i class="fa-solid fa-keyboard product-card__placeholder-icon"></i>
+          </div>
+          <div class="product-card__body">
+            <span class="product-card__category">Wearables</span>
+            <h3 class="product-card__title">Smartwatch Pro Series</h3>
+            <div class="product-card__price-box">
+              <span class="product-card__price">&#x20B9;8,499</span>
+            </div>
+            <div class="product-card__rating">
+              <span class="product-card__stars">★★★★★</span>
+              <span class="product-card__reviews-count">(89)</span>
+            </div>
+            <button class="product-card__btn product-card__btn--filled btn w-100">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 3: Phone Stand & Charger -->
+      <div class="col-12 col-md-6 col-lg-4">
+        <div class="product-card">
+          <div class="product-card__image">
+            <i class="fa-solid fa-mobile-screen-button product-card__placeholder-icon"></i>
+          </div>
+          <div class="product-card__body">
+            <span class="product-card__category">Accessories</span>
+            <h3 class="product-card__title">Phone Stand & Charger</h3>
+            <div class="product-card__price-box">
+              <span class="product-card__price">&#x20B9;699</span>
+            </div>
+            <div class="product-card__rating">
+              <span class="product-card__stars">★★★★★</span>
+              <span class="product-card__reviews-count">(45)</span>
+            </div>
+            <button class="product-card__btn btn w-100">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</body>
+</html>
