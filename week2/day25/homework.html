@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aryan Khadke - JS OOP & Classes Sandbox</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Glass Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">Aryan Khadke</a>
+            <span class="badge bg-info text-dark">OOP CLASSES & OBJECTS</span>
+        </div>
+    </nav>
+
+    <!-- Main Sandbox Content -->
+    <main class="container py-5">
+        <div class="row g-4 justify-content-center">
+            
+            <!-- OOP Object Instantiation Form -->
+            <div class="col-lg-5">
+                <div class="card card-glass p-4 p-md-5 h-100">
+                    <h3 class="text-white fw-bold mb-2">Create JS Class Object (`new`)</h3>
+                    <p class="text-secondary mb-4">Instantiate derived objects (`InternshipCourse`) using form parameters.</p>
+
+                    <div class="mb-3">
+                        <label class="form-label text-light small">Course Title</label>
+                        <input type="text" id="courseTitle" class="form-control" placeholder="e.g. Master React & Next.js" value="Master React & Next.js">
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label text-light small">Duration (Weeks)</label>
+                        <input type="number" id="courseWeeks" class="form-control" placeholder="e.g. 6" value="6">
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label text-light small">Monthly Stipend (₹)</label>
+                        <input type="number" id="courseStipend" class="form-control" placeholder="e.g. 12000" value="12000">
+                    </div>
+
+                    <button onclick="handleCreateObject()" class="btn btn-primary-glow w-100">Instantiate Object (`new InternshipCourse`)</button>
+                </div>
+            </div>
+
+            <!-- Active OOP Instances Display Grid -->
+            <div class="col-lg-7">
+                <div class="card card-glass p-4 p-md-5 h-100">
+                    <h3 class="text-white fw-bold mb-2">Active Class Instances in Memory</h3>
+                    <p class="text-secondary mb-4">Live objects maintaining encapsulated state and inheriting class methods.</p>
+
+                    <div id="courseContainer" class="row g-3 overflow-auto" style="max-height: 480px;">
+                        <!-- Dynamically populated from JS master script -->
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <footer class="py-4 text-center border-top mt-5" style="border-color: rgba(255,255,255,0.08) !important;">
+        <div class="container">
+            <p class="mb-0 text-secondary">&copy; 2026 Aryan Khadke | JavaScript Object-Oriented Programming</p>
+        </div>
+    </footer>
+
+    <script src="day25_master.js"></script>
+    <script>
+        function handleCreateObject() {
+            const title = document.getElementById("courseTitle").value;
+            const weeks = parseInt(document.getElementById("courseWeeks").value) || 4;
+            const stipend = parseInt(document.getElementById("courseStipend").value) || 5000;
+
+            if (title.trim() === "") return alert("Please enter course title!");
+
+            registerNewCourseObject(title, weeks, stipend);
+            document.getElementById("courseTitle").value = "";
+        }
+
+        window.onload = function() {
+            renderCourseObjects("courseContainer");
+        };
+    </script>
+</body>
+</html>

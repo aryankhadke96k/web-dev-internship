@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aryan Khadke - JS Debugging & LocalStorage</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Glass Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">Aryan Khadke</a>
+            <span class="badge bg-info text-dark">ERROR HANDLING & STORAGE</span>
+        </div>
+    </nav>
+
+    <!-- Main Sandbox Content -->
+    <main class="container py-5">
+        <div class="row g-4 justify-content-center">
+            
+            <!-- Safe Division Calculator with try/catch -->
+            <div class="col-lg-5">
+                <div class="card card-glass p-4 p-md-5 h-100">
+                    <h3 class="text-white fw-bold mb-2">Safe Division Tester (`try/catch`)</h3>
+                    <p class="text-secondary mb-4">Test mathematical division errors and custom exceptions.</p>
+
+                    <div class="mb-3">
+                        <label class="form-label text-light small">Numerator (Dividend)</label>
+                        <input type="number" id="numInput1" class="form-control" placeholder="e.g. 100" value="100">
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label text-light small">Denominator (Divisor - Try 0 for Error)</label>
+                        <input type="number" id="numInput2" class="form-control" placeholder="e.g. 0" value="0">
+                    </div>
+
+                    <button onclick="handleDivisionTest()" class="btn btn-primary-glow w-100 mb-3">Execute Safe Calculation</button>
+                    <div id="divisionFeedback" class="p-3 rounded bg-dark border border-secondary text-secondary small">
+                        Ready for calculation testing.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Persistent LocalStorage Notes Sandbox -->
+            <div class="col-lg-7">
+                <div class="card card-glass p-4 p-md-5 h-100">
+                    <h3 class="text-white fw-bold mb-2">Persistent Notes (`localStorage`)</h3>
+                    <p class="text-secondary mb-4">Data remains stored in browser memory even after closing tab or refreshing.</p>
+
+                    <div class="input-group mb-4">
+                        <input type="text" id="noteInput" class="form-control" placeholder="Type a note to save persistently...">
+                        <button onclick="handleAddNote()" class="btn btn-primary-glow">Save to LocalStorage</button>
+                    </div>
+
+                    <div id="notesContainer" class="row g-3 overflow-auto" style="max-height: 380px;">
+                        <!-- Populated dynamically via JS -->
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <footer class="py-4 text-center border-top mt-5" style="border-color: rgba(255,255,255,0.08) !important;">
+        <div class="container">
+            <p class="mb-0 text-secondary">&copy; 2026 Aryan Khadke | JS Error Handling & Data Persistence</p>
+        </div>
+    </footer>
+
+    <script src="day26_master.js"></script>
+    <script>
+        function handleDivisionTest() {
+            const n1 = parseFloat(document.getElementById("numInput1").value);
+            const n2 = parseFloat(document.getElementById("numInput2").value);
+            const res = performSafeDivision(n1, n2);
+
+            const feedback = document.getElementById("divisionFeedback");
+            if (res.success) {
+                feedback.className = "p-3 rounded bg-dark border border-success text-success small";
+                feedback.innerHTML = `<strong>✔ Result:</strong> ${res.result} <br> <span class="text-secondary">${res.message}</span>`;
+            } else {
+                feedback.className = "p-3 rounded bg-dark border border-danger text-danger small";
+                feedback.innerHTML = `<strong>✖ Exception Caught:</strong> <br> ${res.message}`;
+            }
+        }
+
+        function handleAddNote() {
+            const input = document.getElementById("noteInput");
+            if (input.value.trim() === "") return alert("Please enter text before saving!");
+            savePersistentNote(input.value.trim());
+            input.value = "";
+        }
+
+        window.onload = function() {
+            renderNotes("notesContainer");
+        };
+    </script>
+</body>
+</html>

@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aryan Khadke - React useState & Dynamic Lists</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+
+    <!-- React 18 & Babel Standalone for live Hook evaluation in browser -->
+    <script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+</head>
+<body>
+
+    <!-- Glass Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">Aryan Khadke</a>
+            <span class="badge bg-info text-dark">REACT HOOKS & EVENTS</span>
+        </div>
+    </nav>
+
+    <!-- Main Sandbox Content -->
+    <main class="container py-5">
+        <div id="reactHooksRoot"></div>
+    </main>
+
+    <footer class="py-4 text-center border-top mt-5" style="border-color: rgba(255,255,255,0.08) !important;">
+        <div class="container">
+            <p class="mb-0 text-secondary">&copy; 2026 Aryan Khadke | React 18 Hooks (`useState`) & Dynamic Lists (`map`)</p>
+        </div>
+    </footer>
+
+    <script src="day31_master.js"></script>
+    <script type="text/babel">
+        const { useState } = React;
+
+        function InteractiveCounter() {
+            const [count, setCount] = useState(0);
+            const [status, setStatus] = useState("Ready");
+
+            const handleIncrement = () => {
+                setCount(prev => prev + 1);
+                setStatus("Incremented state value");
+            };
+
+            const handleDecrement = () => {
+                if (count > 0) {
+                    setCount(prev => prev - 1);
+                    setStatus("Decremented state value");
+                } else {
+                    setStatus("Cannot drop below zero!");
+                }
+            };
+
+            return (
+                <div className="card-glass p-4 rounded border border-info h-100">
+                    <h4 className="text-white fw-bold mb-2">React `useState` Counter Module</h4>
+                    <p className="text-secondary small">State triggers immediate Virtual DOM re-render without page reload.</p>
+                    <div className="d-flex align-items-center gap-4 my-4 justify-content-center">
+                        <button onClick={handleDecrement} className="btn btn-outline-danger px-4 fw-bold display-6">-</button>
+                        <span className="display-4 fw-bold text-info px-4">{count}</span>
+                        <button onClick={handleIncrement} className="btn btn-primary-glow px-4 fw-bold display-6">+</button>
+                    </div>
+                    <div className="text-center">
+                        <span className="badge bg-dark border border-secondary text-light px-3 py-2">{status}</span>
+                    </div>
+                </div>
+            );
+        }
+
+        function DynamicTaskManager() {
+            const [tasks, setTasks] = useState([
+                { id: 101, title: "Learn React useState & Synthetic Events", completed: true },
+                { id: 102, title: "Master Array .map() with unique key prop", completed: false },
+                { id: 103, title: "Build dynamic React dashboards", completed: false }
+            ]);
+            const [inputVal, setInputVal] = useState("");
+
+            const handleAddTask = (e) => {
+                e.preventDefault();
+                if (!inputVal.trim()) return;
+                setTasks([...tasks, { id: Date.now(), title: inputVal.trim(), completed: false }]);
+                setInputVal("");
+            };
+
+            const toggleTask = (id) => {
+                setTasks(tasks.map(t => t.id === id ? { ...t, completed: !t.completed } : t));
+            };
+
+            return (
+                <div className="card-glass p-4 rounded border border-secondary h-100">
+                    <h4 className="text-white fw-bold mb-3">Dynamic List & Event Management (`.map()`)</h4>
+                    <form onSubmit={handleAddTask} className="d-flex gap-2 mb-4">
+                        <input 
+                            type="text" 
+                            value={inputVal} 
+                            onChange={(e) => setInputVal(e.target.value)}
+                            className="form-control" 
+                            placeholder="Enter new dynamic task..." 
+                        />
+                        <button type="submit" className="btn btn-primary-glow">Add</button>
+                    </form>
+
+                    <div className="d-flex flex-column gap-2 overflow-auto" style={{ maxHeight: '340px' }}>
+                        {tasks.map(task => (
+                            <div 
+                                key={task.id} 
+                                onClick={() => toggleTask(task.id)}
+                                className="p-3 rounded border border-secondary d-flex justify-content-between align-items-center"
+                                style={{ 
+                                    background: task.completed ? 'rgba(16, 185, 129, 0.15)' : 'rgba(15, 23, 42, 0.85)',
+                                    cursor: 'pointer' 
+                                }}
+                            >
+                                <span className={task.completed ? 'text-decoration-line-through text-secondary' : 'text-white'}>
+                                    {task.title}
+                                </span>
+                                <span className={`badge ${task.completed ? 'bg-success' : 'bg-warning text-dark'}`}>
+                                    {task.completed ? '✔ Completed' : 'Pending'}
+                                </span>
+                            </div>
+                        ))}
+                    </div>
+                </div>
+            );
+        }
+
+        function Day31App() {
+            return (
+                <div className="row g-4 justify-content-center">
+                    <div className="col-lg-5">
+                        <InteractiveCounter />
+                    </div>
+                    <div className="col-lg-7">
+                        <DynamicTaskManager />
+                    </div>
+                </div>
+            );
+        }
+
+        const root = ReactDOM.createRoot(document.getElementById("reactHooksRoot"));
+        root.render(<Day31App />);
+    </script>
+</body>
+</html>

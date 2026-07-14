@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aryan Khadke - Web Dev Hub</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-dark text-light">
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark border-bottom border-secondary">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#">Aryan Khadke</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navMenu">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link active" href="#home">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#modules">Modules</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#register">Register</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Banner -->
+    <section id="home" class="py-5 text-center">
+        <div class="container py-4">
+            <h1 class="display-5 fw-bold text-white">Full Stack Web Development</h1>
+            <p class="lead text-secondary">HTML5 | CSS3 | Bootstrap 5 Responsive Design</p>
+            <a href="#modules" class="btn btn-primary px-4 py-2 mt-2">Explore Modules</a>
+        </div>
+    </section>
+
+    <!-- Modules Table Section -->
+    <section id="modules" class="py-5 border-top border-secondary">
+        <div class="container">
+            <h2 class="text-center fw-bold mb-4 text-white">Course Topics & Practice Status</h2>
+            <div class="card shadow-sm border-secondary bg-dark text-light p-3">
+                <div class="table-responsive">
+                    <table class="table table-dark table-hover mb-0">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Topic</th>
+                                <th>Demo Files</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>1</td>
+                                <td>Flexbox & Grid Alignment</td>
+                                <td><a href="demo1.html" class="text-info">demo1.html</a></td>
+                                <td><span class="badge bg-success">Completed</span></td>
+                            </tr>
+                            <tr>
+                                <td>2</td>
+                                <td>Bootstrap 5 Forms & Validation</td>
+                                <td><a href="demo2.html" class="text-info">demo2.html</a></td>
+                                <td><span class="badge bg-success">Completed</span></td>
+                            </tr>
+                            <tr>
+                                <td>3</td>
+                                <td>Tables & Badges</td>
+                                <td><a href="demo3.html" class="text-info">demo3.html</a></td>
+                                <td><span class="badge bg-success">Completed</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Registration Form Section -->
+    <section id="register" class="py-5 border-top border-secondary">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-md-8 col-lg-6">
+                    <div class="card shadow-sm border-secondary bg-dark text-light p-4">
+                        <h4 class="fw-bold text-center mb-4 text-white">Join Web Dev Network</h4>
+                        <form>
+                            <div class="mb-3">
+                                <label class="form-label text-light">Full Name</label>
+                                <input type="text" class="form-control bg-dark text-white border-secondary" placeholder="Aryan Khadke">
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label text-light">Email Address</label>
+                                <input type="email" class="form-control bg-dark text-white border-secondary" placeholder="student@example.com">
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label text-light">Select Course Module</label>
+                                <select class="form-select bg-dark text-white border-secondary">
+                                    <option>Bootstrap 5 UI Layout</option>
+                                    <option>HTML & CSS Frontend</option>
+                                    <option>Python & Java Backend</option>
+                                </select>
+                            </div>
+                            <button type="submit" class="btn btn-info w-100">Submit Details</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-secondary text-center py-3 border-top border-secondary">
+        <div class="container">
+            <p class="mb-0">&copy; 2026 Aryan Khadke | All Rights Reserved</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
